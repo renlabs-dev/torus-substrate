@@ -23,6 +23,7 @@ pub mod apis;
 pub mod benchmarks;
 pub mod configs;
 pub mod precompiles;
+pub mod signer_checks;
 
 impl_opaque_keys! {
     pub struct SessionKeys {
@@ -56,8 +57,8 @@ pub fn native_version() -> NativeVersion {
 
 /// The signed extensions that are added to the runtime.
 pub type SignedExtra = (
-    // Checks that the sender is not the zero address.
-    frame_system::CheckNonZeroSender<Runtime>,
+    // Rejects zero and known small-order Ed25519 sender encodings.
+    signer_checks::CheckNonZeroSender,
     // Checks that the runtime version is correct.
     frame_system::CheckSpecVersion<Runtime>,
     // Checks that the transaction version is correct.
