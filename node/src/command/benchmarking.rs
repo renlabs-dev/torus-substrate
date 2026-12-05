@@ -123,7 +123,7 @@ pub fn create_benchmark_extrinsic(
         .map(|c| c / 2)
         .unwrap_or(2);
     let tx_ext: torus_runtime::SignedExtra = (
-        frame_system::CheckNonZeroSender::<torus_runtime::Runtime>::new(),
+        torus_runtime::signer_checks::CheckNonZeroSender,
         frame_system::CheckSpecVersion::<torus_runtime::Runtime>::new(),
         frame_system::CheckTxVersion::<torus_runtime::Runtime>::new(),
         frame_system::CheckGenesis::<torus_runtime::Runtime>::new(),
