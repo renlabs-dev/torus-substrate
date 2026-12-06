@@ -1,5 +1,17 @@
 # Changelog
 
+## Spec 30
+
+This release hardens transaction validation and the native-to-EVM origin check against signer encodings that no secret controls.
+
+### Signer Checks
+
+- Runtime `spec_version` is bumped from `29` to `30`. `transaction_version` is unchanged.
+- Signed extrinsics from the 14 small-order Ed25519 public-key encodings are rejected with `InvalidTransaction::BadSigner`. ZIP-215 signature verification accepts those encodings, and the stock `CheckNonZeroSender` extension only banned the all-zero one.
+- The replacement extension keeps the `CheckNonZeroSender` identifier and its empty payload, so the extrinsic wire format does not change and clients need no update.
+- Native `evm.call`, `evm.create`, `evm.create2` and `evm.withdraw` can no longer act as EVM `address(0)`. Every other address keeps the existing 20-byte prefix rule, and `eth_call` simulation is unaffected.
+- No extrinsics, events or storage items changed, and no migration runs.
+
 ## Spec 29
 
 This release migrates the allocator role to the current sudo key.
